@@ -1,22 +1,19 @@
 name: Release Notification
 
-# A published release is announced to the plugin repositories: every repository the GitHub App
-# (secrets APP_ID, APP_PRIVATE_KEY) is installed on gets a repository_dispatch event
-# "apx-gcs-release" with the release event as its payload (action, release.tag_name, repository).
-# This repository keeps no list of plugins: a plugin subscribes by installing the App.
+
 on:
-  release:
-    types: [published]
+ release:
+   types: [published]
+
 
 jobs:
-  notify:
-    name: Notify plugin repositories
-    runs-on: ubuntu-latest
-    # the App credentials do the work, the workflow token is not needed
-    permissions: {}
-    steps:
-      - uses: gr2m/release-notifier-action@ad980dc01e3fc7ed7786b422a95b7d51e33153f4 # v2.0.16
-        with:
-          app_id: ${{ secrets.APP_ID }}
-          private_key: ${{ secrets.APP_PRIVATE_KEY }}
-          dispatch_event_type: apx-gcs-release
+ notify:
+   name: Notify plugin repositories
+   runs-on: ubuntu-latest
+   permissions: {}
+   steps:
+    - uses: gr2m/release-notifier-action@v2
+      with:
+        app_id: ${{ secrets.APP_ID }}
+        private_key: ${{ secrets.APP_PRIVATE_KEY }}
+        dispatch_event_type: apx-gcs-release
